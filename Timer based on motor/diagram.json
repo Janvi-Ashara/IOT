@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Janvi Ashara",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 35.25, "left": 42, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -124.5,
+      "left": 196.2,
+      "attrs": { "humidity": "37" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 57.8, "left": -201.6, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -120, "left": -120, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": 226.8, "left": 215, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 217.2,
+      "left": -207.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": -70.8,
+      "left": 272.6,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP0", "$serialMonitor:RX", "", [] ],
+    [ "pico:GP1", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "pico:3V3", "red", [] ],
+    [ "dht1:GND", "pico:GND.8", "black", [] ],
+    [ "dht1:SDA", "pico:GP15", "green", [] ],
+    [ "relay1:VCC", "pico:VBUS", "red", [] ],
+    [ "relay1:GND", "pico:GND.6", "black", [] ],
+    [ "relay1:IN", "pico:GP17", "green", [] ],
+    [ "led1:A", "pico:GP16", "yellow", [] ],
+    [ "led1:C", "pico:GND.7", "black", [] ],
+    [ "led3:A", "pico:GP16", "gold", [] ],
+    [ "led3:C", "pico:GND.3", "green", [ "v0" ] ],
+    [ "led2:A", "pico:GP16", "limegreen", [] ],
+    [ "led2:C", "pico:GND.5", "green", [ "v0" ] ],
+    [ "led4:A", "pico:GP16", "purple", [] ],
+    [ "led4:C", "pico:GND.8", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

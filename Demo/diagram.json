@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s2-devkitm-1",
+      "id": "esp",
+      "top": 130.09,
+      "left": 282.97,
+      "attrs": {}
+    },
+    { 
+      "type": "wokwi-led", 
+      "id": "led1", 
+      "top": 121.2, 
+      "left": -5.8, 
+      "attrs": { "color": "red" } 
+    },
+    { 
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 140.2,
+      "left": 50,
+      "attrs": { "value": "220" }
+    },
+    { 
+      "type": "wokwi-potentiometer", 
+      "id": "pot1", 
+      "top": 8.3, 
+      "left": 124.6, 
+      "attrs": {} 
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    
+   
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:14", "green", [ "v105.6", "h124.4" ] ],
+    
+   
+    [ "esp:2", "r1:1", "green", [ "h-100" ] ],
+    [ "r1:2", "led1:A", "green", [ "h0" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

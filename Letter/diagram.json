@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": -60.75,
+      "left": 214.8,
+      "attrs": { "env": "micropython-20241129-v1.24.1" }
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "matrix1",
+      "top": -95.4,
+      "left": -165.36,
+      "attrs": { "chain": "4" }
+    }
+  ],
+  "connections": [
+    [ "matrix1:GND", "pico:GND.8", "black", [ "h172.8", "v38.4" ] ],
+    [ "matrix1:V+", "pico:VBUS", "red", [ "h153.6", "v28.8" ] ],
+    [ "matrix1:DIN", "pico:GP3", "violet", [ "h28.8", "v48" ] ],
+    [ "matrix1:CS", "pico:GP5", "gold", [ "h19.2", "v57.6" ] ],
+    [ "matrix1:CLK", "pico:GP2", "green", [ "h9.6", "v19.2" ] ]
+  ],
+  "dependencies": {}
+}
